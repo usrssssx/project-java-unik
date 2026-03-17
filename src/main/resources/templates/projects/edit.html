@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование проекта</title>
+    <link rel="stylesheet" th:href="@{/css/aurora.css}">
+</head>
+<body class="page page--compact">
+<header class="page__header">
+    <h1 class="page__title">Обновить проект</h1>
+    <p class="page__subtitle">Уточните информацию и сохраните изменения</p>
+</header>
+
+<main class="panel panel--glass panel--narrow">
+    <form th:action="@{/projects/{id}/update(id=${project.id})}" th:object="${project}" method="post" class="form">
+        <div class="form__field" th:classappend="${#fields.hasErrors('projectName')} ? ' form__field--error'">
+            <label for="projectName">Название проекта</label>
+            <input id="projectName" type="text" th:field="*{projectName}" required>
+            <p class="form__error" th:if="${#fields.hasErrors('projectName')}" th:errors="*{projectName}"></p>
+        </div>
+        <div class="form__field" th:classappend="${#fields.hasErrors('manager')} ? ' form__field--error'">
+            <label for="manager">Руководитель</label>
+            <input id="manager" type="text" th:field="*{manager}" required>
+            <p class="form__error" th:if="${#fields.hasErrors('manager')}" th:errors="*{manager}"></p>
+        </div>
+        <div class="form__field" th:classappend="${#fields.hasErrors('deadline')} ? ' form__field--error'">
+            <label for="deadline">Дедлайн</label>
+            <input id="deadline" type="date" th:field="*{deadline}" required>
+            <p class="form__error" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></p>
+        </div>
+        <div class="form__actions">
+            <button class="btn btn--primary" type="submit">Сохранить изменения</button>
+            <a class="btn btn--ghost" th:href="@{/projects}">Отмена</a>
+        </div>
+    </form>
+</main>
+
+<footer class="page__footer">
+    <span>Тема Aurora сохраняет целостность оформления</span>
+</footer>
+</body>
+</html>

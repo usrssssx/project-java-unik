@@ -1,0 +1,6 @@
+com/unik/projectjavaunik/project/ProjectService.class
+com/unik/projectjavaunik/project/ProjectRepository.class
+com/unik/projectjavaunik/project/ProjectController.class
+com/unik/projectjavaunik/project/ProjectNotFoundException.class
+com/unik/projectjavaunik/project/Project.class
+com/unik/projectjavaunik/ProjectJavaUnikApplication.class
